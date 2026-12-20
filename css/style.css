@@ -1,0 +1,113 @@
+:root {
+  --green: #086443;
+  --line: #dce1dc;
+  --radius: 15px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: #17241f; background: #f3f5f2; font: 16px/1.45 Arial, sans-serif; }
+.page { max-width: 1240px; margin: auto; padding: 0 4%; background: white; }
+header, nav, footer, .switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+header, footer { padding: 20px 0; }
+.brand { font-size: 21px; font-weight: bold; }
+.brand b { color: var(--green); font-size: 28px; font-style: italic; }
+nav { font-size: 14px; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--green); text-decoration: underline; }
+.switch { gap: 0; border-radius: 9px; background: #eaf0ec; padding: 3px; }
+button { padding: 8px 12px; border: 0; border-radius: 7px; background: transparent; cursor: pointer; }
+button[aria-pressed="true"], .action, .up { background: var(--green); color: white; }
+.hero {
+  display: flex;
+  align-items: center;
+  background: #f5f1e9;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.hero div { flex: 1 1 50%; padding: 4%; }
+.hero img { width: 50%; align-self: stretch; object-fit: cover; }
+h1 { margin: 0; font-size: clamp(32px, 4vw, 58px); line-height: 1.03; letter-spacing: -.04em; }
+.action { display: inline-block; padding: 12px 20px; border-radius: 8px; }
+.action:hover, .up:hover { color: white; background: #03422c; }
+section { margin-bottom: 36px; }
+h2 { margin: 0 0 14px; font-size: 26px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+article, .plan {
+  border: 1px solid var(--line);
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 18px;
+  gap: 10px;
+  cursor: pointer;
+}
+.plan input { position: absolute; top: 16px; right: 12px; accent-color: var(--green); }
+.plan:hover, .plan:has(:checked) { border-color: var(--green); background: #eff9f3; }
+.price { font-size: 21px; font-weight: bold; color: var(--green); }
+small { font-size: 13px; font-weight: normal; }
+article img { width: 100%; aspect-ratio: 1.65; object-fit: cover; display: block; }
+article h3, article p { margin: 14px 16px; }
+#rooms article { grid-column: span 2; }
+#rooms img { aspect-ratio: 2.8; }
+ul { padding: 0; }
+li {
+  display: grid;
+  grid-template-columns: 90px 1fr 140px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+time { color: var(--green); font-weight: bold; }
+footer { border-top: 2px solid var(--green); padding-bottom: 40px; }
+footer h2 { margin: 0; }
+address { font-style: normal; }
+.up {
+  position: fixed;
+  bottom: 14px;
+  right: 14px;
+  padding: 7px 14px;
+  border-radius: 50%;
+  font-size: 20px;
+}
+@media (max-width: 1000px) {
+  nav { order: 1; width: 100%; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  body:not(.desktop) .grid { grid-template-columns: 1fr; }
+  .page { padding-inline: 16px; }
+}
+.mobile .page { max-width: 430px; padding-inline: 16px; }
+.mobile header, .mobile footer, .mobile .hero { flex-direction: column; align-items: stretch; }
+.mobile .switch { align-self: start; }
+.mobile nav { order: 1; justify-content: flex-start; gap: 8px 16px; }
+.mobile .hero div { padding: 24px; }
+.mobile .hero img { width: 100%; aspect-ratio: 2; }
+.mobile h1 { font-size: 34px; }
+.mobile .grid { grid-template-columns: 1fr; }
+.mobile #rooms article { grid-column: 1; }
+.mobile li { grid-template-columns: 65px 1fr; padding: 10px 0; }
+.mobile li span { grid-column: 2; font-size: 14px; color: #53605a; }
+@media (max-width: 550px) {
+  .desktop .hero div { padding: 10px; }
+  .desktop h1 { font-size: 23px; }
+  .desktop .hero img { width: 38%; }
+  .desktop .plan { padding: 10px; font-size: 14px; }
+  .desktop .plan input { position: static; align-self: start; }
+  .desktop .grid { gap: 8px; }
+  .desktop article { overflow-wrap: anywhere; }
+  .desktop li { grid-template-columns: 54px 1fr 82px; font-size: 14px; }
+}
