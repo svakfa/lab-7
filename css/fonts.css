@@ -1,0 +1,41 @@
+@font-face {
+  font-family: Roboto;
+  src: url('../fonts/roboto-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Roboto;
+  src: url('../fonts/roboto-cyrillic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: Caveat;
+  src: url('../fonts/caveat-cyrillic.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: Icons;
+  src: url('../fonts/icons.woff') format('woff');
+}
+.bi {
+  display: inline-block;
+  vertical-align: -0.125em;
+  font: normal 1em/1 Icons;
+}
+.bi-arrow-right::before { content: "\f138"; }
+.bi-cup-hot::before { content: "\f7eb"; }
+.bi-display::before { content: "\f302"; }
+.bi-instagram::before { content: "\f437"; }
+.bi-list::before { content: "\f479"; }
+.bi-people::before { content: "\f4d0"; }
+.bi-phone::before { content: "\f4e7"; }
+.bi-search::before { content: "\f52a"; }
+.bi-telegram::before { content: "\f5b3"; }
+.bi-wifi::before { content: "\f61c"; }
+.bi-x-lg::before { content: "\f659"; }
+.bi-youtube::before { content: "\f62b"; }

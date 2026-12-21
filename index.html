@@ -3,120 +3,159 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="images/icon.svg">
   <title>Среда — коворкинг в Йошкар-Оле</title>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/app.js" defer></script>
 </head>
 <body>
   <div class="page" id="top">
     <header>
-      <a class="brand" href="#top"><b>◩</b> Среда</a>
-      <nav>
-        <a href="#plans">Тарифы</a>
-        <a href="#zones">Зоны</a>
-        <a href="#rooms">Переговорные</a>
-        <a href="#schedule">Расписание</a>
-        <a href="#contacts">Контакты</a>
-      </nav>
+      <a class="brand" href="#top"><span aria-hidden="true"></span>Среда</a>
+      <nav id="menu"><a href="#zones">Пространства</a><a href="#plans">Тарифы</a><a href="#schedule">Мероприятия</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav>
       <div class="switch" role="group" aria-label="Вид страницы">
-        <button data-view="desktop" type="button">Desktop</button>
-        <button data-view="mobile" type="button">Mobile</button>
+        <button data-view="desktop" aria-label="Desktop" title="Desktop"><i class="bi bi-display"></i></button>
+        <button data-view="mobile" aria-label="Mobile" title="Mobile"><i class="bi bi-phone"></i></button>
       </div>
+      <button id="find" aria-label="Поиск"><i class="bi bi-search"></i></button>
+      <button class="btn" id="reserve">Забронировать</button>
+      <button id="burger" aria-controls="menu" aria-label="Меню" aria-expanded="false"><i class="bi bi-list"></i></button>
     </header>
     <main>
-      <section class="hero">
-        <div>
-          <h1>Коворкинг «Среда»</h1>
-          <p>Стол у окна для одного или переговорная для всей команды. Каждый день с 8 до 22 в центре Йошкар-Олы.</p>
-          <a class="action" href="#plans">Выбрать тариф ↓</a>
+      <section id="about">
+        <div class="hero">
+          <h1>Больше<br>чем просто<br>рабочее место</h1>
+          <p>Современный коворкинг для фрилансеров, команд и компаний. Удобные рабочие зоны, переговорные, мероприятия и комьюнити.</p>
+          <a class="btn" href="#plans">Выбрать тариф <i class="bi bi-arrow-right"></i></a>
+          <span>Хорошие<br>идеи<br>начинаются<br>здесь ♡</span>
         </div>
-        <img src="images/office.jpg" alt="Светлый интерьер коворкинга с офисными перегородками">
-      </section>
-      <section id="plans">
-        <h2>Тарифы</h2>
-        <div class="grid">
-          <label class="plan">
-            <input type="radio" name="plan" value="Гость">
-            <strong>Гость</strong>
-            <span class="price">500 ₽ <small>/ день</small></span>
-            <span>Место в общей зоне, Wi-Fi и кофе.</span>
-          </label>
-          <label class="plan">
-            <input type="radio" name="plan" value="Старт">
-            <strong>Старт</strong>
-            <span class="price">3 500 ₽ <small>/ месяц</small></span>
-            <span>Десять посещений в будни.</span>
-          </label>
-          <label class="plan">
-            <input type="radio" name="plan" value="Резидент" checked>
-            <strong>Резидент</strong>
-            <span class="price">6 500 ₽ <small>/ месяц</small></span>
-            <span>Свой стол и 5 часов переговорной.</span>
-          </label>
-          <label class="plan">
-            <input type="radio" name="plan" value="Команда">
-            <strong>Команда</strong>
-            <span class="price">12 000 ₽ <small>/ месяц</small></span>
-            <span>Четыре места и общий шкафчик.</span>
-          </label>
-        </div>
-      </section>
-      <section id="zones">
-        <h2>Рабочие зоны</h2>
-        <div class="grid">
-          <article>
-            <img src="images/studio.jpg" alt="Тихая зона">
-            <h3>Тихая зона</h3>
-            <p>Столы у окна для работы без звонков.</p>
-          </article>
-          <article>
-            <img src="images/room.jpg" alt="Общий зал">
-            <h3>Общий зал</h3>
-            <p>Большой стол для совместных проектов.</p>
-          </article>
-          <article>
-            <img src="images/lounge.jpg" alt="Кабинеты">
-            <h3>Кабинеты</h3>
-            <p>Отдельные офисы для небольших команд.</p>
-          </article>
-          <article>
-            <img src="images/meeting.jpg" alt="Холл">
-            <h3>Холл</h3>
-            <p>Место для коротких встреч и перерывов.</p>
-          </article>
-        </div>
-      </section>
-      <section id="rooms">
-        <h2>Переговорные</h2>
-        <div class="grid">
-          <article>
-            <img src="images/work.jpg" alt="Переговорная с круглым столом">
-            <h3>«Круг» · 4 места</h3>
-            <p>Для собеседований и видеозвонков. 400 ₽ в час.</p>
-          </article>
-          <article>
-            <img src="images/room.jpg" alt="Переговорная с длинным столом у окна">
-            <h3>«Форум» · 8 мест</h3>
-            <p>Для презентаций и встреч с клиентами. 700 ₽ в час.</p>
-          </article>
-        </div>
-      </section>
-      <section id="schedule">
-        <h2>Пятница в «Среде»</h2>
-        <ul>
-          <li><time>10:00</time><strong>Завтрак для резидентов</strong><span>Общий зал</span></li>
-          <li><time>13:00</time><strong>Разбор портфолио</strong><span>«Круг»</span></li>
-          <li><time>18:30</time><strong>Встреча клуба разработчиков</strong><span>«Форум»</span></li>
+        <ul class="benefits">
+          <li><i class="bi bi-wifi"></i><div>Быстрый Wi-Fi<small>до 1 Гбит/с</small></div></li>
+          <li><i class="bi bi-cup-hot"></i><div>Кофе и снеки<small>включены</small></div></li>
+          <li><i class="bi bi-people"></i><div>Комьюнити<small>встречи каждый месяц</small></div></li>
         </ul>
+      </section>
+
+      <section id="zones">
+        <div class="heading"><h2>Наши пространства</h2><button class="more">Смотреть все →</button></div>
+        <div class="grid">
+          <article>
+            <img src="images/studio.jpg" alt="Общий зал">
+            <h3>Общий зал</h3>
+            <p>Удобные рабочие места у окна</p>
+            <strong>от 500 ₽ / день</strong>
+          </article>
+          <article id="rooms">
+            <img src="images/room.jpg" alt="Переговорные">
+            <h3>Переговорные</h3>
+            <p>Комнаты на 4 и 8 человек для встреч</p>
+            <strong>от 400 ₽ / час</strong>
+          </article>
+          <article>
+            <img src="images/lounge-zone.jpg" alt="Гостиная">
+            <h3>Гостиная</h3>
+            <p>Зона отдыха и неформального общения</p>
+            <strong>Бесплатно</strong>
+          </article>
+          <article>
+            <img src="images/office.jpg" alt="Кабинеты">
+            <h3>Кабинеты</h3>
+            <p>Отдельные офисы для небольших команд</p>
+            <strong>от 15 000 ₽ / месяц</strong>
+          </article>
+        </div>
+      </section>
+
+      <section id="plans">
+        <div class="heading">
+          <h2>Тарифы</h2>
+          <div class="period" role="group" aria-label="Срок аренды">
+            <button aria-pressed="false">День</button><button aria-pressed="false">Неделя</button><button aria-pressed="true">Месяц</button>
+          </div>
+          <button class="more">Все тарифы →</button>
+        </div>
+        <div class="grid">
+          <article>
+            <h3>Старт</h3>
+            <p>Для начинающих</p>
+            <div class="price" data-prices="500,1500,3500"><b>3 500 ₽</b> / мес.</div>
+            <ul><li>Рабочее место</li><li>Wi-Fi</li><li>Кофе и чай</li></ul>
+            <button class="btn">Выбрать</button>
+          </article>
+          <article class="popular">
+            <span>Популярный</span><h3>Резидент</h3>
+            <p>Для фрилансеров</p>
+            <div class="price" data-prices="850,2400,6500"><b>6 500 ₽</b> / мес.</div>
+            <ul><li>Закреплённое место</li><li>Скидка на переговорные</li><li>Печать и сканирование</li><li>Кофе и чай</li></ul>
+            <button class="btn">Выбрать</button>
+          </article>
+          <article>
+            <h3>Команда</h3>
+            <p>Для небольших команд</p>
+            <div class="price" data-prices="1800,4900,12000"><b>12 000 ₽</b> / мес.</div>
+            <ul><li>Отдельный стол</li><li>Доступ в переговорные</li><li>Шкаф для хранения</li><li>Поддержка 24/7</li></ul>
+            <button class="btn">Выбрать</button>
+          </article>
+          <article>
+            <h3>Бюро</h3>
+            <p>Для компаний</p>
+            <div class="price" data-prices="3200,8500,25000"><b>25 000 ₽</b> / мес.</div>
+            <ul><li>Отдельный кабинет</li><li>Бесплатные переговоры</li><li>Юридический адрес</li><li>Индивидуальные условия</li></ul>
+            <button class="btn">Выбрать</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="schedule">
+        <div class="heading"><h2>Ближайшие мероприятия</h2><button class="more">Все события →</button></div>
+        <div class="grid">
+          <article>
+            <img src="images/hall.jpg" alt="Мастер-класс по продуктивности">
+            <div class="date"><b>12</b>апр</div>
+            <h3>Мастер-класс по продуктивности</h3>
+            <p>Лекция · <time>19:00</time></p>
+          </article>
+          <article>
+            <img src="images/session.jpg" alt="Знакомство дизайнеров">
+            <div class="date"><b>18</b>апр</div>
+            <h3>Знакомство дизайнеров</h3>
+            <p>Встреча · <time>18:00</time></p>
+          </article>
+          <article>
+            <img src="images/talk.jpg" alt="Как проверить идею продукта">
+            <div class="date"><b>25</b>апр</div>
+            <h3>Как проверить идею продукта</h3>
+            <p>Вебинар · <time>19:00</time></p>
+          </article>
+          <article>
+            <img src="images/team.jpg" alt="Презентации стартапов">
+            <div class="date"><b>3</b>мая</div>
+            <h3>Презентации стартапов</h3>
+            <p>Встреча · <time>17:00</time></p>
+          </article>
+        </div>
       </section>
     </main>
     <footer id="contacts">
-      <h2>Контакты</h2>
-      <address>Йошкар-Ола, ул. Советская, 15</address>
-      <span>Ежедневно с 8:00 до 22:00</span>
-      <a href="mailto:info@sreda.example">info@sreda.example</a>
+      <div><a class="brand" href="#top"><span aria-hidden="true"></span>Среда</a><p>Работа. Люди. Возможности.</p></div>
+      <div><h3>Навигация</h3><a href="#zones">Пространства</a><a href="#plans">Тарифы</a><a href="#schedule">Мероприятия</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></div>
+      <address><h3>Контакты</h3>Йошкар-Ола, ул. Советская, 15<br>Ежедневно с 8:00 до 22:00<br><a href="mailto:info@sreda.example">info@sreda.example</a></address>
+      <div>
+        <h3>Мы в соцсетях</h3>
+        <div class="social">
+          <a href="https://vk.com/">VK</a><a href="https://t.me/" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+          <a href="https://youtube.com/" aria-label="YouTube"><i class="bi bi-youtube"></i></a><a href="https://instagram.com/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
     </footer>
   </div>
-  <a class="up" href="#top" aria-label="Наверх">↑</a>
+
+  <dialog aria-labelledby="dialog-title">
+    <form method="dialog"><button aria-label="Закрыть"><i class="bi bi-x-lg"></i></button></form>
+    <h2 id="dialog-title"></h2>
+    <input type="search" aria-label="Найти" placeholder="Например, переговорные">
+    <div id="results"></div>
+  </dialog>
 </body>
 </html>
